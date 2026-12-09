@@ -4,7 +4,7 @@
 
 ![submódulos](https://img.shields.io/badge/subm%C3%B3dulos-16-2a78d6)
 ![tipo](https://img.shields.io/badge/tipo-hub%20de%20projetos-4a5563)
-![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+![license](https://img.shields.io/badge/license-MIT-4a5563)
 
 ## Status
 
@@ -377,4 +377,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor. Cada submodule mantém a licença do seu repositório de origem.
+MIT — ver [LICENSE](LICENSE). Vale para o conteúdo próprio; cada submódulo mantém a licença do repositório de origem.
