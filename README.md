@@ -142,18 +142,10 @@ O hub foi criado em março de 2026 para reunir, num único índice, repositório
 
 A ideia deste repositório é funcionar como um **índice central dos diferentes projetos que compõem minha trajetória técnica**, mantendo separados os projetos externos, os projetos autorais e os experimentos menores.
 
-```text
-Terceiros / Estudos
-       ↓
-Experimentação
-       ↓
-Projetos Autorais
-       ↓
-Pesquisa / P&D
-       ↓
-SaaS / Produtos
-       ↓
-Infraestrutura de IA
+```mermaid
+flowchart LR
+    t1["Terceiros / Estudos"] --> t2["Experimentação"] --> t3["Projetos Autorais"]
+    t3 --> t4["Pesquisa / P&D"] --> t5["SaaS / Produtos"] --> t6["Infraestrutura de IA"]
 ```
 
 Alguns projetos são independentes, enquanto outros fazem parte de iniciativas maiores e podem futuramente ser integrados a sistemas como **ConectaAI, JARVIS e outras infraestruturas do ecossistema**.
@@ -182,47 +174,52 @@ Alguns projetos são independentes, enquanto outros fazem parte de iniciativas m
 
 Os projetos são mantidos em repositórios independentes e conectados a este hub por meio de **Git Submodules** — cada pasta abaixo é um repositório próprio, fixado em um commit específico. A única exceção é `GrokBot/`, que é uma pasta normal deste repositório.
 
-```text
-Projetos Pessoais
-│
-├── Terceiros / Estudos (submodule direto pro upstream, sem fork no GitHub)
-│   ├── DIO
-│   ├── Evolution API
-│   ├── Case BI
-│   └── Outros projetos externos
-│
-├── Projetos Autorais (submodule pro meu próprio repositório)
-│   ├── AI
-│   ├── Data
-│   ├── Automation
-│   ├── SaaS
-│   └── Research
-│
-└── Projetos Pequenos (submodule pro meu próprio repositório)
-    ├── Scripts
-    ├── Notebooks
-    └── Utilities
+```mermaid
+flowchart TB
+    root["Projetos Pessoais"]
+    subgraph terc["Terceiros / Estudos"]
+        dio["DIO"]
+        evo["Evolution API"]
+        bi["Case BI"]
+        ext["Outros projetos externos"]
+    end
+    subgraph aut["Projetos Autorais"]
+        ai["AI"]
+        data["Data"]
+        auto["Automation"]
+        saas["SaaS"]
+        res["Research"]
+    end
+    subgraph peq["Projetos Pequenos"]
+        scr["Scripts"]
+        nb["Notebooks"]
+        utl["Utilities"]
+    end
+    root --> terc
+    root --> aut
+    root --> peq
 ```
+
+| Grupo | Como entra no hub |
+|---|---|
+| Terceiros / Estudos | submodule direto pro upstream, sem fork no GitHub |
+| Projetos Autorais | submodule pro meu próprio repositório |
+| Projetos Pequenos | submodule pro meu próprio repositório |
 
 ### Visão do ecossistema
 
-```text
-                         Projetos Pessoais
-                                │
-          ┌─────────────────────┼─────────────────────┐
-          ▼                     ▼                     ▼
-      Open Source           Projetos Autorais      Experimentos
-          │                     │                     │
-          ▼                     ▼                     ▼
-   Submodules / DIO        SaaS / IA / Data       Scripts / Labs
-                                │
-                   ┌────────────┼────────────┐
-                   ▼            ▼            ▼
-               ConectaAI      JARVIS     JhonesAI
-                   │            │            │
-                   └────────────┼────────────┘
-                                ▼
-                       Ecossistema de IA
+```mermaid
+flowchart TB
+    pp["Projetos Pessoais"]
+    pp --> os1["Open Source"] --> os2["Submodules / DIO"]
+    pp --> pa1["Projetos Autorais"] --> pa2["SaaS / IA / Data"]
+    pp --> ex1["Experimentos"] --> ex2["Scripts / Labs"]
+    pa2 --> conecta["ConectaAI"]
+    pa2 --> jarvis["JARVIS"]
+    pa2 --> jhones["JhonesAI"]
+    conecta --> eco["Ecossistema de IA"]
+    jarvis --> eco
+    jhones --> eco
 ```
 
 ---
@@ -310,20 +307,10 @@ Este hub também representa uma camada de organização da minha linha contínua
 
 A dinâmica é:
 
-```text
-Ideia
- ↓
-Pesquisa
- ↓
-Protótipo
- ↓
-Experimentação
- ↓
-Validação
- ↓
-Projeto
- ↓
-Produto / SaaS
+```mermaid
+flowchart LR
+    i1["Ideia"] --> i2["Pesquisa"] --> i3["Protótipo"] --> i4["Experimentação"]
+    i4 --> i5["Validação"] --> i6["Projeto"] --> i7["Produto / SaaS"]
 ```
 
 Por isso, alguns projetos começam como pequenos experimentos, enquanto outros evoluem para infraestruturas maiores e proprietárias.
