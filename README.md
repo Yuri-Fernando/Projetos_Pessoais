@@ -178,12 +178,14 @@ Os projetos são mantidos em repositórios independentes e conectados a este hub
 flowchart TB
     root["Projetos Pessoais"]
     subgraph terc["Terceiros / Estudos"]
+        direction LR
         dio["DIO"]
         evo["Evolution API"]
         bi["Case BI"]
         ext["Outros projetos externos"]
     end
     subgraph aut["Projetos Autorais"]
+        direction LR
         ai["AI"]
         data["Data"]
         auto["Automation"]
@@ -191,6 +193,7 @@ flowchart TB
         res["Research"]
     end
     subgraph peq["Projetos Pequenos"]
+        direction LR
         scr["Scripts"]
         nb["Notebooks"]
         utl["Utilities"]
@@ -209,7 +212,7 @@ flowchart TB
 ### Visão do ecossistema
 
 ```mermaid
-flowchart TB
+flowchart LR
     pp["Projetos Pessoais"]
     pp --> os1["Open Source"] --> os2["Submodules / DIO"]
     pp --> pa1["Projetos Autorais"] --> pa2["SaaS / IA / Data"]
