@@ -175,32 +175,11 @@ Alguns projetos são independentes, enquanto outros fazem parte de iniciativas m
 Os projetos são mantidos em repositórios independentes e conectados a este hub por meio de **Git Submodules** — cada pasta abaixo é um repositório próprio, fixado em um commit específico. A única exceção é `GrokBot/`, que é uma pasta normal deste repositório.
 
 ```mermaid
-flowchart TB
+flowchart LR
     root["Projetos Pessoais"]
-    subgraph terc["Terceiros / Estudos"]
-        direction LR
-        dio["DIO"]
-        evo["Evolution API"]
-        bi["Case BI"]
-        ext["Outros projetos externos"]
-    end
-    subgraph aut["Projetos Autorais"]
-        direction LR
-        ai["AI"]
-        data["Data"]
-        auto["Automation"]
-        saas["SaaS"]
-        res["Research"]
-    end
-    subgraph peq["Projetos Pequenos"]
-        direction LR
-        scr["Scripts"]
-        nb["Notebooks"]
-        utl["Utilities"]
-    end
-    root --> terc
-    root --> aut
-    root --> peq
+    root --> terc["Terceiros / Estudos<br/>DIO · Evolution API<br/>Case BI · outros externos"]
+    root --> aut["Projetos Autorais<br/>AI · Data · Automation<br/>SaaS · Research"]
+    root --> peq["Projetos Pequenos<br/>Scripts · Notebooks<br/>Utilities"]
 ```
 
 | Grupo | Como entra no hub |
@@ -311,9 +290,18 @@ Este hub também representa uma camada de organização da minha linha contínua
 A dinâmica é:
 
 ```mermaid
-flowchart LR
-    i1["Ideia"] --> i2["Pesquisa"] --> i3["Protótipo"] --> i4["Experimentação"]
-    i4 --> i5["Validação"] --> i6["Projeto"] --> i7["Produto / SaaS"]
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        i1["Ideia"] --> i2["Pesquisa"] --> i3["Protótipo"] --> i4["Experimentação"]
+    end
+    subgraph R2[" "]
+        direction LR
+        i5["Validação"] --> i6["Projeto"] --> i7["Produto / SaaS"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 Por isso, alguns projetos começam como pequenos experimentos, enquanto outros evoluem para infraestruturas maiores e proprietárias.
